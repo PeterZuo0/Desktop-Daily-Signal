@@ -7,6 +7,7 @@ import {
 } from 'react';
 
 import { defaultInterests } from '../data/interests/defaultInterests';
+import { browserNotificationAdapter } from '../data/notifications/browserNotificationAdapter';
 import { persistSavedArticleSnapshot } from '../data/storage/browserPersistence';
 import { buildSavedArticle } from '../data/saved/buildSavedArticle';
 import {
@@ -45,6 +46,12 @@ export function AppStateProvider({ children }: PropsWithChildren) {
   useEffect(() => {
     saveSettings(settings);
   }, [settings]);
+
+  useEffect(() => {
+    void browserNotificationAdapter.scheduleDailyDigest(
+      settings.notificationTime,
+    );
+  }, [settings.notificationTime]);
 
   useEffect(() => {
     saveSavedArticles(savedArticles);
