@@ -2,12 +2,18 @@ import { NavLink } from 'react-router-dom';
 
 import { useAppState } from '../../state/useAppState';
 
-const navItems = [
+interface NavItem {
+  to: string;
+  label: string;
+  end?: boolean;
+}
+
+const navItems: NavItem[] = [
   { to: '/', label: 'Today', end: true },
   { to: '/saved', label: 'Saved' },
   { to: '/graph', label: 'Graph' },
   { to: '/settings', label: 'Settings' },
-] as const;
+];
 
 export function AppSidebar() {
   const { interests } = useAppState();

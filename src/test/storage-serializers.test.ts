@@ -10,6 +10,8 @@ function createSavedArticleFixture(): SavedArticle {
     newsItemId: 'verge-ai-chip',
     title: 'AI chipmakers race toward the next desktop inference wave',
     sourceName: 'The Verge',
+    url: 'https://example.com/ai-chipmakers',
+    publishedAt: '2026-04-16T08:10:00.000Z',
     savedAt: '2026-04-16T08:20:00.000Z',
     interestId: 'technology',
     summary:

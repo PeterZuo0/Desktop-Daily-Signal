@@ -1,4 +1,5 @@
 import type { SavedArticle } from '../../types/saved';
+import { MeasuredHeadline } from '../common/MeasuredHeadline';
 
 interface SavedArticleSummaryPaneProps {
   article: SavedArticle | null;
@@ -16,7 +17,15 @@ export function SavedArticleSummaryPane({
 
       {article ? (
         <div className="saved-summary">
-          <h3 className="saved-summary__title">{article.title}</h3>
+          <MeasuredHeadline
+            as="h3"
+            className="saved-summary__title"
+            fontFamily="Georgia"
+            fontSize={28}
+            maxLines={3}
+            text={article.title}
+            width={560}
+          />
           <p className="saved-summary__meta">
             {article.sourceName} · {article.savedAt.slice(0, 10)}
           </p>

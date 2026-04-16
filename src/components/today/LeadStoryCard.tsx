@@ -1,5 +1,6 @@
 import { formatPublishTime } from '../../lib/date';
 import type { NewsItem } from '../../types/news';
+import { MeasuredHeadline } from '../common/MeasuredHeadline';
 
 interface LeadStoryCardProps {
   item: NewsItem;
@@ -17,7 +18,15 @@ export function LeadStoryCard({ item, onSave }: LeadStoryCardProps) {
           <span>{item.readTimeMinutes} min read</span>
         </div>
 
-        <h2 className="story-card__title">{item.title}</h2>
+        <MeasuredHeadline
+          as="h2"
+          className="story-card__title"
+          fontFamily="Georgia"
+          fontSize={31}
+          maxLines={3}
+          text={item.title}
+          width={640}
+        />
         <p className="story-card__summary">{item.summary}</p>
 
         <div className="story-card__actions">

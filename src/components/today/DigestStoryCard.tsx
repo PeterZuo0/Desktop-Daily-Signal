@@ -1,5 +1,6 @@
 import { formatPublishTime } from '../../lib/date';
 import type { NewsItem } from '../../types/news';
+import { MeasuredHeadline } from '../common/MeasuredHeadline';
 
 interface DigestStoryCardProps {
   item: NewsItem;
@@ -16,7 +17,15 @@ export function DigestStoryCard({ item, onSave }: DigestStoryCardProps) {
           <span>{item.readTimeMinutes} min read</span>
         </div>
 
-        <h2 className="story-card__title">{item.title}</h2>
+        <MeasuredHeadline
+          as="h2"
+          className="story-card__title"
+          fontFamily="Georgia"
+          fontSize={22}
+          maxLines={2}
+          text={item.title}
+          width={420}
+        />
         <p className="story-card__summary">{item.summary}</p>
 
         <div className="story-card__actions">
