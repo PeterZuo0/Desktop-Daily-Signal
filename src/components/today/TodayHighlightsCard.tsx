@@ -2,13 +2,9 @@ import type { NewsItem } from '../../types/news';
 
 interface TodayHighlightsCardProps {
   items: NewsItem[];
-  savedTodayCount: number;
 }
 
-export function TodayHighlightsCard({
-  items,
-  savedTodayCount,
-}: TodayHighlightsCardProps) {
+export function TodayHighlightsCard({ items }: TodayHighlightsCardProps) {
   return (
     <section className="utility-rail__card">
       <p className="utility-rail__eyebrow">Today&apos;s highlights</p>
@@ -20,7 +16,6 @@ export function TodayHighlightsCard({
           </article>
         ))}
       </div>
-      <p className="utility-rail__saved-count">{savedTodayCount} saved today</p>
     </section>
   );
 }

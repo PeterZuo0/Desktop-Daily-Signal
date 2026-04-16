@@ -15,7 +15,13 @@ describe('Save flow', () => {
 
     fireEvent.click(screen.getAllByRole('button', { name: /Save/i })[0]);
 
+    expect(
+      screen.getByRole('heading', { name: /Morning Signal/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Saved today/i }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/Saved to knowledge library/i)).toBeInTheDocument();
-    expect(screen.getByText(/1 saved today/i)).toBeInTheDocument();
+    expect(screen.getByText(/1 articles saved today/i)).toBeInTheDocument();
   });
 });

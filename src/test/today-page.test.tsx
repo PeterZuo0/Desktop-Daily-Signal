@@ -21,6 +21,11 @@ describe('Today page', () => {
       screen.getByRole('heading', { name: /AI chipmakers race/i }),
     ).toBeInTheDocument();
     expect(screen.getByText("Today's highlights")).toBeInTheDocument();
-    expect(screen.getByText('Ask Signal')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Saved today/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Ask Signal/i }),
+    ).toBeInTheDocument();
   });
 });

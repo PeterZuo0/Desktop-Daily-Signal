@@ -102,6 +102,42 @@
   color: var(--surface-canvas);
 }
 
+.utility-rail {
+  align-content: start;
+  gap: 10px;
+}
+
+.utility-rail__card--compact {
+  gap: 10px;
+  padding: 14px;
+}
+
+.utility-rail__title {
+  font-family: var(--font-editorial);
+  font-size: 1.55rem;
+  line-height: 1.06;
+}
+
+.utility-rail__title--compact {
+  font-size: 1.35rem;
+  line-height: 1.08;
+}
+
+.utility-rail__copy--compact {
+  font-size: 0.94rem;
+}
+
+.utility-rail__saved-count {
+  font-size: 0.94rem;
+}
+
+.save-feedback {
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-panel);
+  color: var(--text-strong);
+}
+
 .dashboard-pill {
   display: inline-flex;
   align-items: center;
