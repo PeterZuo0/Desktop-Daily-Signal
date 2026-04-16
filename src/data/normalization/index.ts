@@ -14,5 +14,8 @@ export function normalizeRecords(records: RawNewsRecord[]): NewsItem[] {
     tags: [],
     score: record.sourcePriority * 10,
     duplicateCount: 1,
+    interestId: 'technology',
+    readTimeMinutes: 4,
+    saved: false,
   }));
 }

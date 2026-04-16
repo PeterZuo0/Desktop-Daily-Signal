@@ -53,6 +53,9 @@ describe('deduplicateNewsItems', () => {
         tags: ['ai'],
         score: 20,
         duplicateCount: 1,
+        interestId: 'technology',
+        readTimeMinutes: 4,
+        saved: false,
       },
       {
         id: 'item-2',
@@ -67,6 +70,9 @@ describe('deduplicateNewsItems', () => {
         tags: ['ai'],
         score: 18,
         duplicateCount: 1,
+        interestId: 'technology',
+        readTimeMinutes: 4,
+        saved: false,
       },
     ];
 
@@ -95,6 +101,9 @@ describe('rankNewsItems', () => {
         tags: [],
         score: 10,
         duplicateCount: 1,
+        interestId: 'technology',
+        readTimeMinutes: 4,
+        saved: false,
       },
       {
         id: 'earlier-high',
@@ -109,6 +118,9 @@ describe('rankNewsItems', () => {
         tags: [],
         score: 30,
         duplicateCount: 1,
+        interestId: 'technology',
+        readTimeMinutes: 4,
+        saved: false,
       },
     ];
 

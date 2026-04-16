@@ -1,38 +1,48 @@
 import { formatPublishTime } from '../../lib/date';
 import type { NewsItem } from '../../types/news';
 
-interface StoryCardProps {
+interface LeadStoryCardProps {
   item: NewsItem;
-  featured?: boolean;
+  onSave: (item: NewsItem) => void;
 }
 
-export function StoryCard(props: StoryCardProps) {
-  const { item, featured = false } = props;
-
+export function LeadStoryCard({ item, onSave }: LeadStoryCardProps) {
   return (
-    <article className={`story-card${featured ? ' story-card--lead' : ''}`}>
+    <article className="story-card story-card--lead">
       <div className="story-card__content">
         <div className="story-card__meta">
           <span>{item.sourceName}</span>
           <span>{formatPublishTime(item.publishedAt)}</span>
           <span>{item.duplicateCount} source match</span>
+          <span>{item.readTimeMinutes} min read</span>
         </div>
 
         <h2 className="story-card__title">{item.title}</h2>
         <p className="story-card__summary">{item.summary}</p>
-        <a
-          className="story-card__link"
-          href={item.url}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Open source article
-        </a>
+
+        <div className="story-card__actions">
+          <a
+            className="story-card__link"
+            href={item.url}
+            rel="noreferrer"
+            target="_blank"
+          >
+            Open source article
+          </a>
+          <button
+            className="story-card__save"
+            disabled={item.saved}
+            onClick={() => onSave(item)}
+            type="button"
+          >
+            {item.saved ? 'Saved' : 'Save'}
+          </button>
+        </div>
       </div>
 
       <div
-        className="story-card__thumb"
         aria-hidden="true"
+        className="story-card__thumb"
         style={
           item.imageUrl
             ? {

@@ -1,13 +1,19 @@
-export function UtilityRail() {
+import { useAppState } from '../../state/useAppState';
+import type { NewsItem } from '../../types/news';
+import { AskSignalCard } from '../today/AskSignalCard';
+import { TodayHighlightsCard } from '../today/TodayHighlightsCard';
+
+interface UtilityRailProps {
+  items: NewsItem[];
+}
+
+export function UtilityRail({ items }: UtilityRailProps) {
+  const { savedTodayCount } = useAppState();
+
   return (
     <aside className="utility-rail" aria-label="Utility">
-      <section className="utility-rail__card">
-        <p className="utility-rail__eyebrow">Next up</p>
-        <h2 className="utility-rail__title">Ask Signal</h2>
-        <p className="utility-rail__copy">
-          LLM assistance stays placeholder-only in the MVP shell.
-        </p>
-      </section>
+      <TodayHighlightsCard items={items} savedTodayCount={savedTodayCount} />
+      <AskSignalCard />
     </aside>
   );
 }

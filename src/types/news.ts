@@ -27,6 +27,9 @@ export interface NewsItem {
   tags: string[];
   score: number;
   duplicateCount: number;
+  interestId: string;
+  readTimeMinutes: number;
+  saved: boolean;
 }
 
 export interface DashboardDigest {
