@@ -20,14 +20,14 @@ export function SavedArticleSummaryPane({
           <MeasuredHeadline
             as="h3"
             className="saved-summary__title"
-            fontFamily="Georgia"
+            fontFamily="Newsreader"
             fontSize={28}
             maxLines={3}
             text={article.title}
             width={560}
           />
           <p className="saved-summary__meta">
-            {article.sourceName} · {article.savedAt.slice(0, 10)}
+            {article.sourceName} - {article.savedAt.slice(0, 10)}
           </p>
           <p className="saved-summary__copy">{article.summary}</p>
           <p className="saved-summary__copy">{article.extractedText}</p>

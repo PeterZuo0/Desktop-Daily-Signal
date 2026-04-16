@@ -1,3 +1,4 @@
+import { PageIntro } from '../components/layout/PageIntro';
 import { DigestSettingsCard } from '../components/settings/DigestSettingsCard';
 import { InterestTreeEditor } from '../components/settings/InterestTreeEditor';
 import { NotificationSettingsCard } from '../components/settings/NotificationSettingsCard';
@@ -8,14 +9,11 @@ export function SettingsPage() {
 
   return (
     <section className="page-shell">
-      <div className="page-card">
-        <p className="page-eyebrow">Preferences</p>
-        <h1 className="page-title">Settings</h1>
-        <p className="page-copy">
-          Adjust the interest profile, digest count, and daily notification time for
-          the morning briefing.
-        </p>
-      </div>
+      <PageIntro
+        copy="Adjust the interest profile, digest count, and daily notification time for the morning briefing."
+        eyebrow="Preferences"
+        title="Settings"
+      />
       <div className="settings-grid">
         <InterestTreeEditor interests={interests} />
         <DigestSettingsCard

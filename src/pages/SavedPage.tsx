@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { PageIntro } from '../components/layout/PageIntro';
 import { GraphPreviewPane } from '../components/saved/GraphPreviewPane';
 import { SavedArticleList } from '../components/saved/SavedArticleList';
 import { SavedArticleSummaryPane } from '../components/saved/SavedArticleSummaryPane';
@@ -17,14 +18,21 @@ export function SavedPage() {
     savedArticles.find((article) => article.id === effectiveSelectedId) ?? null;
 
   return (
-    <section className="saved-layout">
-      <SavedArticleList
-        articles={savedArticles}
-        onSelect={setSelectedId}
-        selectedId={effectiveSelectedId}
+    <section className="page-shell">
+      <PageIntro
+        copy="Browse saved reporting and derived knowledge without leaving the editorial workspace."
+        eyebrow="Saved"
+        title="Knowledge Library"
       />
-      <SavedArticleSummaryPane article={selectedArticle} />
-      <GraphPreviewPane article={selectedArticle} />
+      <div className="saved-layout">
+        <SavedArticleList
+          articles={savedArticles}
+          onSelect={setSelectedId}
+          selectedId={effectiveSelectedId}
+        />
+        <SavedArticleSummaryPane article={selectedArticle} />
+        <GraphPreviewPane article={selectedArticle} />
+      </div>
     </section>
   );
 }

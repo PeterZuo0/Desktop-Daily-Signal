@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { PageIntro } from '../components/layout/PageIntro';
 import { GraphNodeDetailPanel } from '../components/graph/GraphNodeDetailPanel';
 import { GraphOverviewCanvas } from '../components/graph/GraphOverviewCanvas';
 import { InterestGraphSidebar } from '../components/graph/InterestGraphSidebar';
@@ -16,14 +17,11 @@ export function GraphPage() {
 
   return (
     <section className="page-shell">
-      <div className="page-card">
-        <p className="page-eyebrow">Graph</p>
-        <h1 className="page-title">Knowledge Graph</h1>
-        <p className="page-copy">
-          Start from an interest, then inspect the saved articles and extracted
-          entities connected to that area.
-        </p>
-      </div>
+      <PageIntro
+        copy="Start from an interest, then inspect the saved articles and extracted entities connected to that area."
+        eyebrow="Graph"
+        title="Knowledge Graph"
+      />
       <div className="graph-layout">
         <InterestGraphSidebar
           interests={interests}

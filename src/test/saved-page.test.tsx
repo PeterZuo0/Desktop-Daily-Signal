@@ -4,11 +4,16 @@ import { describe, expect, it } from 'vitest';
 import App from '../App';
 
 describe('Saved page', () => {
-  it('renders the three-column saved workspace', () => {
+  it('renders the saved workspace with a shared page intro and three-column layout', () => {
     window.location.hash = '#/saved';
 
     render(<App />);
 
+    expect(
+      screen.getByText(
+        /Browse saved reporting and derived knowledge without leaving the editorial workspace/i,
+      ),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: /Saved Articles/i }),
     ).toBeInTheDocument();
