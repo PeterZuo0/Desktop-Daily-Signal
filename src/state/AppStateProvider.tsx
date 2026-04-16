@@ -7,16 +7,24 @@ import {
 } from 'react';
 
 import { defaultInterests } from '../data/interests/defaultInterests';
+import { persistSavedArticleSnapshot } from '../data/storage/browserPersistence';
+import { buildSavedArticle } from '../data/saved/buildSavedArticle';
+import {
+  loadSavedArticles,
+  saveSavedArticles,
+} from '../data/saved/browserSavedStore';
 import {
   loadSettings,
   saveSettings,
 } from '../data/settings/browserSettingsStore';
 import type { InterestNode } from '../types/interest';
 import type { NewsItem } from '../types/news';
+import type { SavedArticle } from '../types/saved';
 import type { AppSettings } from '../types/settings';
 
 export interface AppStateValue {
   interests: InterestNode[];
+  savedArticles: SavedArticle[];
   savedTodayCount: number;
   savedStoryIds: string[];
   saveFeedback: string | null;
@@ -28,7 +36,9 @@ export interface AppStateValue {
 export const AppStateContext = createContext<AppStateValue | null>(null);
 
 export function AppStateProvider({ children }: PropsWithChildren) {
-  const [savedStoryIds, setSavedStoryIds] = useState<string[]>([]);
+  const [savedArticles, setSavedArticles] = useState<SavedArticle[]>(() =>
+    loadSavedArticles(),
+  );
   const [saveFeedback, setSaveFeedback] = useState<string | null>(null);
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
 
@@ -36,19 +46,28 @@ export function AppStateProvider({ children }: PropsWithChildren) {
     saveSettings(settings);
   }, [settings]);
 
+  useEffect(() => {
+    saveSavedArticles(savedArticles);
+  }, [savedArticles]);
+
   const value = useMemo<AppStateValue>(
     () => ({
       interests: defaultInterests,
-      savedStoryIds,
-      savedTodayCount: savedStoryIds.length,
+      savedArticles,
+      savedStoryIds: savedArticles.map((article) => article.newsItemId),
+      savedTodayCount: savedArticles.length,
       saveFeedback,
       saveStory: (item) => {
-        setSavedStoryIds((currentIds) => {
-          if (currentIds.includes(item.id)) {
-            return currentIds;
+        setSavedArticles((currentArticles) => {
+          if (
+            currentArticles.some((article) => article.newsItemId === item.id)
+          ) {
+            return currentArticles;
           }
 
-          return [...currentIds, item.id];
+          const nextArticle = buildSavedArticle(item);
+          persistSavedArticleSnapshot(nextArticle);
+          return [...currentArticles, nextArticle];
         });
         setSaveFeedback(`Saved to knowledge library: ${item.title}`);
       },
@@ -60,7 +79,7 @@ export function AppStateProvider({ children }: PropsWithChildren) {
         }));
       },
     }),
-    [saveFeedback, savedStoryIds, settings],
+    [saveFeedback, savedArticles, settings],
   );
 
   return (
