@@ -13,6 +13,7 @@ describe('App shell', () => {
 
     render(<App />);
 
+    expect(screen.getByText(/Daily notification 08:30/i)).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: /Morning Signal/i }),
     ).toBeInTheDocument();

@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  --font-ui: 'Manrope', 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  --font-editorial: 'Newsreader', 'Georgia', serif;
+  --surface-canvas: #fcfaf6;
+  --surface-chrome: #ebe1d3;
+  --surface-panel: #f3ece3;
+  --surface-content: #f8f3ec;
+  --line-soft: #d6cbbc;
+  --line-strong: #cdbfad;
+  --text-strong: #2f2924;
+  --text-muted: #6b6158;
+  font-family: var(--font-ui);
+  background: linear-gradient(180deg, #f7f1e8 0%, #f1ebe2 100%);
+  color: var(--text-strong);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  background: transparent;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

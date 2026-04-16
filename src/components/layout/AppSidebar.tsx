@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 
 import { useAppState } from '../../state/useAppState';
+import { InterestTreeNav } from './InterestTreeNav';
 
 interface NavItem {
   to: string;
@@ -24,7 +25,7 @@ export function AppSidebar() {
         <p className="app-sidebar__eyebrow">Desktop Daily Signal</p>
         <p className="app-sidebar__title">Signal</p>
       </div>
-      <nav className="app-sidebar__nav">
+      <nav className="app-sidebar__nav" aria-label="Primary navigation">
         {navItems.map((item) => (
           <NavLink
             key={item.label}
@@ -38,14 +39,7 @@ export function AppSidebar() {
           </NavLink>
         ))}
       </nav>
-      <section className="app-sidebar__focus">
-        <p className="app-sidebar__focus-label">Interest focus</p>
-        <ul className="app-sidebar__focus-list">
-          {interests.map((interest) => (
-            <li key={interest.id}>{interest.name}</li>
-          ))}
-        </ul>
-      </section>
+      <InterestTreeNav interests={interests} />
     </aside>
   );
 }

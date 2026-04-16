@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "@chenglou/pretext": "^0.0.5",
+    "@fontsource/manrope": "^5.2.8",
+    "@fontsource/newsreader": "^5.2.10",
     "@tauri-apps/api": "^2.10.1",
     "react": "19.2.5",
     "react-dom": "19.2.5",

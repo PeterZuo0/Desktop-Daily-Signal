@@ -1,0 +1,150 @@
+.app-frame {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 18px;
+  padding: 16px 18px;
+}
+
+.app-sidebar,
+.app-topbar {
+  background: var(--surface-panel);
+  border: 1px solid var(--line-soft);
+  box-shadow: none;
+}
+
+.app-sidebar {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: 18px 16px;
+}
+
+.app-panel {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.app-topbar {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+}
+
+.app-content {
+  min-width: 0;
+}
+
+.app-sidebar__brand,
+.app-sidebar__section-head {
+  display: grid;
+  gap: 6px;
+}
+
+.app-sidebar__eyebrow,
+.app-topbar__eyebrow,
+.page-eyebrow,
+.utility-rail__eyebrow,
+.app-sidebar__section-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.app-sidebar__title,
+.app-topbar__title,
+.page-title,
+.saved-panel__title,
+.settings-card__title,
+.utility-rail__title {
+  font-family: var(--font-editorial);
+  color: var(--text-strong);
+}
+
+.page-title {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  line-height: 0.98;
+}
+
+.page-copy {
+  color: var(--text-muted);
+}
+
+.app-sidebar__title,
+.app-topbar__title {
+  font-size: 1.4rem;
+  line-height: 1.05;
+}
+
+.app-sidebar__nav {
+  display: grid;
+  gap: 6px;
+}
+
+.app-sidebar__link {
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  color: var(--text-strong);
+}
+
+.app-sidebar__link--active {
+  background: var(--surface-content);
+  border-color: var(--line-soft);
+}
+
+.app-topbar__status {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.interest-tree {
+  display: grid;
+  gap: 10px;
+}
+
+.app-sidebar__section-title {
+  font-family: var(--font-editorial);
+  font-size: 1.12rem;
+  line-height: 1.05;
+}
+
+.interest-tree__root,
+.interest-tree__children {
+  display: grid;
+  gap: 8px;
+}
+
+.interest-tree__children {
+  padding-left: 14px;
+  border-left: 1px solid var(--line-soft);
+}
+
+.interest-tree__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.interest-tree__item:first-child > .interest-tree__label {
+  border-top: 0;
+}
+
+.interest-tree__tag {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 960px) {
+  .app-frame {
+    grid-template-columns: 1fr;
+  }
+}
