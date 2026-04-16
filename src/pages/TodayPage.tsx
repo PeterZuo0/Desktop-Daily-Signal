@@ -1,9 +1,9 @@
 import { UtilityRail } from '../components/layout/UtilityRail';
 import { DigestStoryCard } from '../components/today/DigestStoryCard';
 import { LeadStoryCard } from '../components/today/LeadStoryCard';
+import { MorningDigestHeader } from '../components/today/MorningDigestHeader';
 import { SaveFeedback } from '../components/today/SaveFeedback';
 import { buildTodayDigest } from '../data';
-import { formatDashboardDate } from '../lib/date';
 import { useAppState } from '../state/useAppState';
 
 export function TodayPage() {
@@ -18,21 +18,11 @@ export function TodayPage() {
   return (
     <section className="today-layout">
       <div className="today-main">
-        <div className="page-card">
-          <p className="page-eyebrow">Today</p>
-          <h1 className="page-title">Morning Signal</h1>
-          <p className="page-copy">
-            A ranked morning digest built for local reading, quick triage, and
-            lightweight save-to-knowledge flow.
-          </p>
-          <div className="today-meta">
-            <p className="dashboard-pill">
-              {formatDashboardDate(new Date(digest.generatedAt))}
-            </p>
-            <p className="dashboard-pill">{digest.freshnessLabel}</p>
-            <p className="dashboard-pill">{digest.storyCount} stories in preview</p>
-          </div>
-        </div>
+        <MorningDigestHeader
+          freshnessLabel={digest.freshnessLabel}
+          generatedAt={digest.generatedAt}
+          storyCount={digest.storyCount}
+        />
 
         {saveFeedback ? <SaveFeedback message={saveFeedback} /> : null}
 

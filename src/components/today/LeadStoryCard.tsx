@@ -21,11 +21,11 @@ export function LeadStoryCard({ item, onSave }: LeadStoryCardProps) {
         <MeasuredHeadline
           as="h2"
           className="story-card__title"
-          fontFamily="Georgia"
-          fontSize={31}
+          fontFamily="Newsreader"
+          fontSize={34}
           maxLines={3}
           text={item.title}
-          width={640}
+          width={620}
         />
         <p className="story-card__summary">{item.summary}</p>
 

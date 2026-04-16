@@ -18,13 +18,13 @@ export function DigestStoryCard({ item, onSave }: DigestStoryCardProps) {
         </div>
 
         <MeasuredHeadline
-          as="h2"
-          className="story-card__title"
-          fontFamily="Georgia"
-          fontSize={22}
+          as="h3"
+          className="story-card__title story-card__title--ranked"
+          fontFamily="Newsreader"
+          fontSize={21}
           maxLines={2}
           text={item.title}
-          width={420}
+          width={440}
         />
         <p className="story-card__summary">{item.summary}</p>
 

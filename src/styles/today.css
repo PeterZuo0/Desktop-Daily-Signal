@@ -9,13 +9,12 @@
 .utility-rail,
 .utility-rail__stack,
 .story-card,
-.page-card,
 .utility-rail__card {
   display: grid;
   gap: 12px;
 }
 
-.page-card,
+.morning-digest-header,
 .utility-rail__card,
 .story-card,
 .save-feedback {
@@ -24,7 +23,40 @@
   background: var(--surface-content);
 }
 
-.today-meta,
+.morning-digest-header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 18px;
+}
+
+.morning-digest-header__copy {
+  display: grid;
+  gap: 8px;
+}
+
+.morning-digest-header__meta {
+  display: grid;
+  gap: 10px;
+}
+
+.morning-digest-header__meta div {
+  display: grid;
+  gap: 2px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line-soft);
+}
+
+.morning-digest-header__meta dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.morning-digest-header__meta dd {
+  margin: 0;
+}
+
 .story-card__meta,
 .story-card__actions {
   display: flex;
@@ -32,8 +64,22 @@
   gap: 10px;
 }
 
+.story-card__content {
+  display: grid;
+  gap: 12px;
+}
+
 .story-card--lead {
   grid-template-columns: minmax(0, 1fr) 220px;
+}
+
+.story-card__title {
+  font-family: var(--font-editorial);
+  line-height: 1.05;
+}
+
+.story-card__title--ranked {
+  font-size: 1.35rem;
 }
 
 .story-card__thumb {
@@ -65,6 +111,7 @@
 
 @media (max-width: 960px) {
   .today-layout,
+  .morning-digest-header,
   .story-card--lead {
     grid-template-columns: 1fr;
   }

@@ -8,11 +8,12 @@ describe('Today page', () => {
     window.location.hash = '#/';
   });
 
-  it('renders a lead-heavy daily digest with utility rail cards', () => {
+  it('renders the morning digest header and editorial lead story hierarchy', () => {
     window.location.hash = '#/';
 
     render(<App />);
 
+    expect(screen.getByText(/Freshness/i)).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: /Morning Signal/i }),
     ).toBeInTheDocument();
